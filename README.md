@@ -27,7 +27,7 @@ V Safari otevři adresu, klepni na Sdílet a pak na Přidat na plochu.
 
 ## Po každé úpravě
 
-V `sw.js` zvyš číslo u `mackadla-1`, jinak zařízení ukazují starou verzi.
+V `sw.js` zvyš číslo verze (teď `mackadla-2`), jinak zařízení ukazují starou verzi.
 
 ## Přesnost
 
