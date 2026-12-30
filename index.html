@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Mačkadla Blažek</title>
+<meta name="claude:search" content="Interactive 3D app that shows how two glass bead presses work, the Matura press and the Kopal press. The viewer plays the machine, goes through it step by step, picks a glass colour and taps parts to see their names. Czech and English, styled like a phone app in rose and white.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eef0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mačkadla">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D model"></canvas>
+
+<main id="home">
+  <header>
+    <img src="icons/logo.jpg" alt="Blažek Glass Beads" width="200" height="65">
+    <button class="lang" type="button"></button>
+  </header>
+  <h1 data-t="title">Jak vzniká skleněná perle</h1>
+  <p class="lead" data-t="lead">Vyberte stroj a podívejte se, jak pracuje.</p>
+  <div id="cards"></div>
+</main>
+
+<section id="stage" hidden>
+  <div class="top">
+    <button id="back" class="round" type="button"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <h2 id="name"></h2>
+    <button class="lang" type="button"></button>
+  </div>
+  <button id="whole" class="round" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <div id="tag" role="status"></div>
+  <div class="panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="run" data-t="run">Ukázka</button>
+      <button type="button" role="tab" data-mode="steps" data-t="steps">Krok za krokem</button>
+      <button type="button" role="tab" data-mode="parts" data-t="parts">Díly</button>
+    </div>
+    <div id="text"><h3></h3><p></p></div>
+    <div id="runbar">
+      <button id="play" type="button"><svg viewBox="0 0 24 24"><path/></svg></button>
+      <label><span data-t="speed">Rychlost</span><input id="speed" type="range" min="0.15" max="1.6" step="0.05" value="0.6"></label>
+      <div id="glass"></div>
+    </div>
+    <div id="stepbar">
+      <button id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div id="dots"></div>
+      <button id="next" type="button"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <p id="note" data-t="note">Názorný model, rozměry a tempo jsou přibližné.</p>
+  </div>
+</section>
+
+<div id="load" hidden><div><b></b><i><s></s></i><button type="button" hidden></button></div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
